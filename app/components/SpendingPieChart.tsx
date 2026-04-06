@@ -36,10 +36,11 @@ export default function SpendingPieChart() {
         <h3
           className="display-num"
           style={{
-            fontSize: 18,
+            fontSize: 20,
             fontWeight: 950,
             letterSpacing: "-0.03em",
             margin: "6px 0 0",
+            color: darkMode ? "white" : "#0c1528",
           }}
         >
           By Category

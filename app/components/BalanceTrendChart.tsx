@@ -93,10 +93,11 @@ export default function BalanceTrendChart() {
         <h3
           className="display-num"
           style={{
-            fontSize: 18,
+            fontSize: 20,
             fontWeight: 950,
             letterSpacing: "-0.03em",
             margin: "6px 0 0",
+            color: darkMode ? "white" : "#0c1528",
           }}
         >
           Monthly Overview
@@ -127,22 +128,19 @@ export default function BalanceTrendChart() {
             <XAxis
               dataKey="month"
               tick={{
-                fontSize: 11,
-                fontWeight: 800,
-                fill: darkMode
-                  ? "rgba(255,255,255,0.5)"
-                  : "rgba(0,0,0,0.45)",
+                fontSize: 10,
+                fontWeight: 700,
+                fill: darkMode ? "rgba(255,255,255,0.45)" : "rgba(0,0,0,0.4)",
               }}
               axisLine={false}
               tickLine={false}
+              dy={10}
             />
             <YAxis
               tick={{
-                fontSize: 11,
+                fontSize: 10,
                 fontWeight: 700,
-                fill: darkMode
-                  ? "rgba(255,255,255,0.4)"
-                  : "rgba(0,0,0,0.35)",
+                fill: darkMode ? "rgba(255,255,255,0.4)" : "rgba(0,0,0,0.35)",
               }}
               axisLine={false}
               tickLine={false}

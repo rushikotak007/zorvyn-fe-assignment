@@ -107,7 +107,7 @@ export default function TransactionsTable() {
               id="add-transaction-btn"
               style={{ display: "inline-flex", alignItems: "center", gap: 7 }}
             >
-              <Plus size={14} strokeWidth={2.6} />
+              <Plus size={14} strokeWidth={2.4} />
               Add
             </button>
           )}
@@ -117,7 +117,7 @@ export default function TransactionsTable() {
             id="export-btn"
             style={{ display: "inline-flex", alignItems: "center", gap: 7 }}
           >
-            <Download size={14} strokeWidth={2.2} />
+            <Download size={14} strokeWidth={2.4} />
             CSV
           </button>
         </div>
@@ -233,7 +233,7 @@ export default function TransactionsTable() {
               padding: "8px 12px",
             }}
           >
-            <X size={12} strokeWidth={2.6} />
+            <X size={13} strokeWidth={2.4} />
             Clear
           </motion.button>
         )}
@@ -262,6 +262,7 @@ export default function TransactionsTable() {
         <div className="hide-mobile">Category</div>
         <button
           onClick={() => toggleSort("date")}
+          className="hide-mobile-label"
           style={{
             display: "inline-flex",
             alignItems: "center",
@@ -313,7 +314,7 @@ export default function TransactionsTable() {
               <ArrowDown size={10} />
             ))}
         </button>
-        {role === "admin" && <div />}
+        {role === "admin" && <div className="hide-mobile" />}
       </div>
 
       {/* Rows */}
@@ -322,8 +323,9 @@ export default function TransactionsTable() {
           {transactions.length === 0 ? (
             <div className="empty-state" style={{ margin: 20 }}>
               <Filter
-                size={32}
-                style={{ opacity: 0.3, marginBottom: 12 }}
+                size={40}
+                strokeWidth={1.5}
+                style={{ opacity: 0.25, marginBottom: 16 }}
               />
               <div
                 style={{ fontSize: 14, fontWeight: 800, marginBottom: 4 }}
@@ -354,6 +356,7 @@ export default function TransactionsTable() {
                       whiteSpace: "nowrap",
                       overflow: "hidden",
                       textOverflow: "ellipsis",
+                      color: darkMode ? "white" : "#0c1528",
                     }}
                   >
                     {txn.description}
@@ -364,9 +367,15 @@ export default function TransactionsTable() {
                       fontSize: 11,
                       fontWeight: 600,
                       marginTop: 2,
+                      display: "flex",
+                      flexWrap: "wrap",
+                      gap: "4px 8px",
                     }}
                   >
-                    {txn.merchant}
+                    <span>{txn.merchant}</span>
+                    <span className="hide-desktop" style={{ opacity: 0.8, color: darkMode ? "#38bdf8" : "#0284c7" }}>
+                       • {formatDate(txn.date)}
+                    </span>
                   </div>
                 </div>
 
@@ -395,14 +404,14 @@ export default function TransactionsTable() {
 
                 {/* Date */}
                 <div
-                  className="text-secondary display-num"
+                  className="text-secondary display-num hide-mobile"
                   style={{ fontSize: 12, fontWeight: 700 }}
                 >
                   {formatDate(txn.date)}
                 </div>
 
-                {/* Amount */}
-                <div style={{ textAlign: "right" }}>
+                {/* Amount + Actions */}
+                <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 6 }}>
                   <span
                     className={
                       txn.type === "income"
@@ -413,11 +422,54 @@ export default function TransactionsTable() {
                     {txn.type === "income" ? "+" : "-"}
                     {formatCurrencyDecimal(txn.amount)}
                   </span>
+                  
+                  {role === "admin" && (
+                    <div
+                      className="hide-desktop"
+                      style={{
+                        display: "flex",
+                        gap: 4,
+                        marginTop: 4,
+                      }}
+                    >
+                      <button
+                        className="btn-glass"
+                        onClick={() => dispatch(openEditModal(txn.id))}
+                        style={{
+                          padding: 6,
+                          width: 28,
+                          height: 28,
+                          borderRadius: 8,
+                          display: "inline-flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}
+                      >
+                        <Pencil size={12} strokeWidth={2.4} />
+                      </button>
+                      <button
+                        className="btn-glass btn-danger"
+                        onClick={() => dispatch(deleteTransaction(txn.id))}
+                        style={{
+                          padding: 6,
+                          width: 28,
+                          height: 28,
+                          borderRadius: 8,
+                          display: "inline-flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}
+                      >
+                        <Trash2 size={12} strokeWidth={2.4} />
+                      </button>
+                    </div>
+                  )}
                 </div>
 
-                {/* Actions */}
+                {/* Desktop Actions */}
                 {role === "admin" && (
                   <div
+                    className="hide-mobile"
                     style={{
                       display: "flex",
                       gap: 6,
@@ -438,7 +490,7 @@ export default function TransactionsTable() {
                       }}
                       title="Edit"
                     >
-                      <Pencil size={12} />
+                      <Pencil size={14} strokeWidth={2.4} />
                     </button>
                     <button
                       className="btn-glass btn-danger"
@@ -454,7 +506,7 @@ export default function TransactionsTable() {
                       }}
                       title="Delete"
                     >
-                      <Trash2 size={12} />
+                      <Trash2 size={14} strokeWidth={2.4} />
                     </button>
                   </div>
                 )}

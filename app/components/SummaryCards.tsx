@@ -20,13 +20,13 @@ const container = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
-    transition: { staggerChildren: 0.08 },
+    transition: { staggerChildren: 0.1 },
   },
 };
 
 const item = {
-  hidden: { opacity: 0, y: 14 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" as const } },
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
 };
 
 export default function SummaryCards() {
@@ -82,11 +82,7 @@ export default function SummaryCards() {
       variants={container}
       initial="hidden"
       animate="show"
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-        gap: 14,
-      }}
+      className="summary-grid"
     >
       {cards.map((card) => (
         <motion.div
@@ -95,40 +91,19 @@ export default function SummaryCards() {
           className={`stat-card ${card.accent}`}
           whileHover={{ y: -3, transition: { duration: 0.2 } }}
         >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-          >
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
             <span className="label-upper">{card.label}</span>
-            <div
-              style={{
-                width: 32,
-                height: 32,
-                borderRadius: 10,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                background: darkMode
-                  ? "rgba(255,255,255,0.06)"
-                  : "rgba(0,0,0,0.04)",
-                border: darkMode
-                  ? "1px solid rgba(255,255,255,0.08)"
-                  : "1px solid rgba(0,0,0,0.04)",
-              }}
-            >
+            <div className={`icon-box ${card.accent.replace("accent-", "icon-box-")}`}>
               <card.icon size={16} strokeWidth={2.2} />
             </div>
           </div>
           <div
             className="display-num"
             style={{
-              fontSize: 28,
               fontWeight: 950,
-              letterSpacing: "-0.04em",
+              letterSpacing: "-0.05em",
               lineHeight: 1,
+              marginTop: -2,
             }}
           >
             {card.value}
@@ -138,12 +113,13 @@ export default function SummaryCards() {
               style={{
                 fontSize: 11,
                 fontWeight: 800,
+                marginTop: 8,
                 color: card.changePositive
-                  ? "rgba(52, 211, 153, 0.9)"
-                  : "rgba(251, 113, 133, 0.9)",
+                  ? "rgba(52, 211, 153, 0.95)"
+                  : "rgba(251, 113, 133, 0.95)",
               }}
             >
-              {card.change}
+              <span style={{ opacity: 0.8 }}>{card.changePositive ? "↑" : "↓"}</span> {card.change}
             </div>
           )}
         </motion.div>

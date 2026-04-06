@@ -73,9 +73,9 @@ export default function Home() {
               >
                 <SummaryCards />
                 <div
+                  className="chart-grid"
                   style={{
                     display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(400px, 1fr))",
                     gap: 24,
                   }}
                 >

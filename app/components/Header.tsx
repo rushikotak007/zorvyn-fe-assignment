@@ -72,7 +72,9 @@ export default function Header() {
             background:
               "linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(16, 185, 129, 0.18), rgba(245, 158, 11, 0.12)), rgba(255,255,255,0.06)",
             border: "1px solid rgba(255,255,255,0.16)",
-            boxShadow: "0 18px 60px rgba(0,0,0,0.35)",
+            boxShadow: darkMode 
+              ? "0 0 30px rgba(56, 189, 248, 0.25), 0 18px 60px rgba(0,0,0,0.35)" 
+              : "0 18px 60px rgba(0,0,0,0.12)",
             fontWeight: 950,
             fontSize: 16,
             letterSpacing: "-0.02em",
@@ -81,7 +83,7 @@ export default function Header() {
         >
           Z
         </div>
-        <div>
+        <div style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
           <div
             style={{
               fontSize: 11,
@@ -89,12 +91,16 @@ export default function Header() {
               letterSpacing: "0.1em",
               textTransform: "uppercase",
               lineHeight: 1.1,
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              maxWidth: "calc(100vw - 160px)",
             }}
           >
-            Zorvyn Finance Dashboard
+            Zorvyn <span className="hide-mobile">Finance Dashboard</span>
           </div>
           <div
-            className="text-muted"
+            className="text-muted hide-mobile"
             style={{ fontSize: 11, marginTop: 2, fontWeight: 600 }}
           >
             by Rushi Kotak
@@ -103,7 +109,7 @@ export default function Header() {
       </div>
 
       {/* Tab Nav */}
-      <nav className="tab-nav" style={{ marginLeft: "auto" }}>
+      <nav className="tab-nav" style={{ marginLeft: "auto", display: "flex", gap: 4 }}>
         {tabs.map((tab) => (
           <button
             key={tab.key}
@@ -133,8 +139,8 @@ export default function Header() {
                 transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
               />
             )}
-            <tab.icon size={14} strokeWidth={2.2} style={{ zIndex: 1 }} />
-            <span className="hide-mobile-label" style={{ zIndex: 1 }}>{tab.label}</span>
+            <tab.icon size={14} strokeWidth={2.4} style={{ zIndex: 1 }} />
+            <span className="hide-mobile-label" style={{ zIndex: 1, letterSpacing: '0.04em' }}>{tab.label}</span>
           </button>
         ))}
       </nav>
@@ -145,7 +151,6 @@ export default function Header() {
           display: "flex",
           alignItems: "center",
           gap: 10,
-          marginLeft: 8,
         }}
       >
         {/* Role Selector */}
@@ -169,11 +174,11 @@ export default function Header() {
               }}
             >
               {role === "admin" ? (
-                <Shield size={14} strokeWidth={2.2} />
+                <Shield size={14} strokeWidth={2.4} />
               ) : (
-                <Eye size={14} strokeWidth={2.2} />
+                <Eye size={14} strokeWidth={2.4} />
               )}
-              {role === "admin" ? "Admin" : "Viewer"}
+              <span className="hide-mobile-label">{role === "admin" ? "Admin" : "Viewer"}</span>
               <ChevronDown
                 size={12}
                 style={{

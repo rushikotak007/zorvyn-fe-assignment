@@ -52,14 +52,11 @@ export default function InsightsSection() {
       variants={container}
       initial="hidden"
       animate="show"
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-        gap: 16,
-      }}
+      className="summary-grid"
+      style={{ gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))" }}
     >
       {/* Highest Spending Category */}
-      <motion.div variants={item} className="glass-panel" style={{ padding: 24 }}>
+      <motion.div variants={item} className="glass-panel">
         <div style={{ display: "flex", alignItems: "flex-start", gap: 16 }}>
           <div
             style={{
@@ -100,7 +97,7 @@ export default function InsightsSection() {
       </motion.div>
 
       {/* Month over Month */}
-      <motion.div variants={item} className="glass-panel" style={{ padding: 24 }}>
+      <motion.div variants={item} className="glass-panel">
         <div style={{ display: "flex", alignItems: "flex-start", gap: 16 }}>
           <div
             style={{
@@ -154,7 +151,7 @@ export default function InsightsSection() {
       </motion.div>
 
       {/* Top Merchant */}
-      <motion.div variants={item} className="glass-panel" style={{ padding: 24 }}>
+      <motion.div variants={item} className="glass-panel">
         <div style={{ display: "flex", alignItems: "flex-start", gap: 16 }}>
           <div
             style={{
@@ -191,7 +188,7 @@ export default function InsightsSection() {
       </motion.div>
 
       {/* Average Daily Spend */}
-      <motion.div variants={item} className="glass-panel" style={{ padding: 24 }}>
+      <motion.div variants={item} className="glass-panel">
         <div style={{ display: "flex", alignItems: "flex-start", gap: 16 }}>
           <div
             style={{
@@ -230,8 +227,8 @@ export default function InsightsSection() {
       {/* Largest Transaction */}
       <motion.div
         variants={item}
-        className="glass-panel"
-        style={{ padding: 24, gridColumn: "1 / -1" }}
+        className="glass-panel full-width-mobile"
+        style={{ gridColumn: "1 / -1" }}
       >
         <div style={{ display: "flex", alignItems: "flex-start", gap: 16 }}>
           <div
